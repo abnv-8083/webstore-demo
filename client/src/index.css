@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Live theme color variables (RGB triplets for Tailwind alpha modifiers) */
+:root {
+  --color-ivory: 247 244 238;
+  --color-linen: 239 234 224;
+  --color-paper: 252 251 248;
+  --color-charcoal: 25 24 22;
+  --color-muted: 99 94 86;
+  --color-olive: 74 82 64;
+  --color-terracotta: 142 91 67;
+  --color-hairline: 226 221 210;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: rgb(var(--color-ivory));
+    color: rgb(var(--color-charcoal));
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle editorial motion & loading keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes atelierShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes atelierBar {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(35%) scaleX(0.65);
+  }
+  100% {
+    transform: translateX(120%) scaleX(0.35);
+  }
+}
+
+.animate-editorial-in {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-shimmer {
+  background-color: rgb(var(--color-linen));
+  background-image: linear-gradient(
+    105deg,
+    rgb(var(--color-linen)) 0%,
+    rgb(var(--color-linen)) 38%,
+    rgb(var(--color-paper)) 50%,
+    rgb(var(--color-linen)) 62%,
+    rgb(var(--color-linen)) 100%
+  );
+  background-size: 200% 100%;
+  animation: atelierShimmer 1.8s ease-in-out infinite;
+}
+
+.animate-loading-bar {
+  animation: atelierBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-in,
+  .animate-shimmer,
+  .animate-loading-bar {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
